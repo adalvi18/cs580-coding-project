@@ -1,14 +1,4 @@
-"""
-Problem 7: run GenericJoin, GHW and FHW, check they agree, and time them.
 
-Usage:
-    python3 problem7_compare.py [DATA_DIR] [--runs 5] [--selftest] [--scaling]
-
---selftest  compares all three with exhaustive search on tiny random inputs
---scaling   runs two synthetic families that separate the asymptotic bounds:
-            (a) |R1 ⋈ R2| = N^2 but no triangles  -> GHW pays N^2, FHW and GJ do not
-            (b) a dead-end tail                    -> GJ pays ~N^3, GHW and FHW do not
-"""
 
 import argparse
 import os

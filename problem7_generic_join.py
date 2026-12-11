@@ -1,30 +1,4 @@
-"""
-Problem 7 (part): GenericJoin for
 
-    q(A1..A10) :- R1(A1,A2), R2(A2,A3), R3(A1,A3),
-                  R4(A3,A4), R5(A4,A5), ..., R10(A9,A10)
-
-Attribute order A1, A2, ..., A10. To choose a value for attribute A_i, take
-every relation that contains A_i, restrict it to the values already chosen,
-project it onto A_i, and intersect the resulting sets:
-
-    A1:  pi_A1 R1            ∩ pi_A1 R3
-    A2:  R1[a1]              ∩ pi_A2 R2
-    A3:  R2[a2]  ∩ R3[a1]    ∩ pi_A3 R4
-    Ak:  R_k[a_{k-1}]        ∩ pi_Ak R_{k+1}     for k = 4..9
-    A10: R10[a9]
-
-Here R[x] = { y : (x, y) in R } comes from a hash index on the first column.
-Each intersection iterates over the smallest set and probes the others, so it
-costs O(size of the smallest set). That is what makes GenericJoin
-worst-case optimal: O(N^rho*) where rho* is the fractional edge cover number.
-For q, rho* = 5 (R1, R4, R6, R8, R10 cover all 10 attributes, and no cover
-can do better because each relation covers 2 of the 10), so the running time
-is O(N^5).
-
-Usage:
-    python3 problem7_generic_join.py [DATA_DIR] [--out FILE] [--count-only]
-"""
 
 import argparse
 import os
